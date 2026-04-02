@@ -10,17 +10,21 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 dotenv.config({ path: join(__dirname, '../.env') });
 
-// Debug — confirm values are loaded
-console.log('EMAIL_USER:', process.env.EMAIL_USER);
-console.log('EMAIL_APP_PASS:', process.env.EMAIL_APP_PASS ? '✅ loaded' : '❌ undefined');
-
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors({ origin: 'http://localhost:5173' }));
+app.use(cors({
+  origin: [
+    'http://localhost:5173',                        
+    process.env.FRONTEND_URL,                      
+  ],
+  methods: ['GET', 'POST'],
+  credentials: true,
+}));
+
 app.use(express.json());
 app.use('/api', contactRoute);
 
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Server running on ${process.env.FRONTEND_URL}:${PORT}`);
 });
