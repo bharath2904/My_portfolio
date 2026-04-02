@@ -12,6 +12,7 @@ const contactInfo = [
   { icon: Github, label: 'GitHub', href: 'https://github.com/bharath2904/' },
   { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/bharathwaj18' },
 ];
+const API_URL = process.env.VITE_API_URL || 'http://localhost:5000';
 
 export const Contact = () => {
   const { ref, isInView } = useScrollAnimation(0.1);
@@ -28,7 +29,7 @@ export const Contact = () => {
   const onSubmit = async (data: ContactForm) => {
     setServerError(null);
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(`${API_URL}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -204,6 +205,11 @@ export const Contact = () => {
                       <p className="mt-1.5 text-red-400 text-xs font-mono">{errors.message.message}</p>
                     )}
                   </div>
+                  {serverError && (
+                    <p className="text-red-400 text-xs font-mono text-center py-2">
+                      ⚠ {serverError}
+                    </p>
+                  )}
 
                   <Button
                     type="submit"
