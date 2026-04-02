@@ -1,0 +1,33 @@
+# Environment variables - NEVER push this
+.env
+.env.local
+.env.production
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+```
+
+---
+
+## 🌐 STEP 2 — Deployment Plan
+
+Your project has **two parts** that need separate hosting:
+```
+Frontend (React/Vite)  →  Deploy on VERCEL        (free)
+Backend (Express)      →  Deploy on RENDER         (free)
